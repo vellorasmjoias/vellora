@@ -367,7 +367,7 @@ function paintGrid(){
   const nq=norm(q.trim());
   let list=P.filter(p=>(filter==='Todas'||p.category===filter)&&(!nq||norm(`${p.name} ${p.category} ${p.description}`).includes(nq)));
   if(sort==='asc')list=[...list].sort((a,b)=>a.price-b.price);
-  else if(sort==='desc')list=[...list].sort((a,b)=>b.price-a.price);
+  else if(sort==='desc')list=[...list].sort((a,b)=>b.price-a.price);   /* Femininos primeiro; categorias masculinas por último (ordem estável dentro de cada grupo). */   const isMasc=p=>norm(p.category).includes('masculin');   list=[...list.filter(p=>!isMasc(p)),...list.filter(isMasc)];
   if(cEl)cEl.textContent=err?'':`${list.length} ${list.length===1?'peça':'peças'}`;
   if(err){g.innerHTML=`<div class="empty">${esc(err)}</div>`;return}
   if(!list.length){
