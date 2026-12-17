@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vellora Semijoias</title>
+<title>Vellora Semijoias</title><link rel="icon" href="/logo-vellora.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -405,7 +405,7 @@ function render(){
   </header>
   <section class="hero" id="topo"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
     <div class="tag">Nova coleção</div>
-    <h1>${esc(S.store_name)}<em>Semijoias</em></h1>
+    <h1 style="margin:22px auto 10px;line-height:0"><img src="/logo-vellora.png" alt="Vellora Semijoias" fetchpriority="high" style="display:block;width:min(560px,92vw);aspect-ratio:5/4;object-fit:cover;margin:0 auto;border-radius:32px;border:1px solid rgba(217,180,106,.5);box-shadow:0 30px 80px -28px rgba(0,0,0,.55);background:#fff"></h1>
     <p>${esc(S.tagline)}</p>
     <div class="cta"><a class="btn" href="#colecao">Explorar coleção</a>${num?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${waHello}">Atendimento</a>`:''}</div>
     <i class="scrl" aria-hidden="true"></i>
