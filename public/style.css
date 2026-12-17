@@ -671,3 +671,8 @@ header.sc .thbtn:hover{border-color:var(--gold)}
 .hb:hover{color:var(--accent)}
 .thbtn{border-color:var(--thbtn-line)}
 .thbtn:hover{border-color:var(--accent)}
+
+/* A mistura vai no h1 (pai da imagem): na imagem ela ficava isolada
+   pelo contexto do pai e a caixa da arte aparecia sobre a capa. */
+.hero h1{opacity:0;animation:up 1s .22s both;mix-blend-mode:var(--logo-blend);filter:var(--logo-filter)}
+.hero-logo{mix-blend-mode:normal;filter:none;animation:none}
