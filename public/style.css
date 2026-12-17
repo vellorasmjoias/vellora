@@ -587,3 +587,87 @@ footer{
 header.sc .thbtn{border-color:var(--line)}
 .thbtn:hover{border-color:var(--gold2);transform:rotate(-12deg)}
 header.sc .thbtn:hover{border-color:var(--gold)}
+
+/* ===== capa e logo acompanhando o tema =====
+   Claro (padrão): sem a parte preta atrás da logo — fundo branco
+   combinando com a arte. Escuro: a logo inverte para o fundo
+   escuro, sem a caixa branca destoando. Segue o mesmo mecanismo
+   de tema do topo do arquivo (data-theme + prefers-color-scheme). */
+:root{
+  --hero-bg:radial-gradient(ellipse at 50% 0%,#ffffff 0%,#faf6f0 72%);
+  --hero-vig:radial-gradient(circle at 50% 45%,transparent 55%,rgba(181,133,61,.10) 100%);
+  --hero-ink:#221b17;
+  --hero-sub:#7d6e62;
+  --hero-blob:.22;
+  --hero-blob3:.16;
+  --nav-ink:#221b17;
+  --nav-soft:rgba(34,27,23,.78);
+  --accent:#b5853d;
+  --ghost-line:rgba(181,133,61,.45);
+  --thbtn-line:rgba(34,27,23,.22);
+  --logo-filter:none;
+  --logo-blend:multiply;
+  --logo-bg:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --hero-bg:radial-gradient(ellipse at 50% 0%,#261b14 0%,#120d0a 70%);
+    --hero-vig:radial-gradient(circle at 50% 45%,transparent 35%,rgba(10,7,5,.58) 100%);
+    --hero-ink:#ffffff;
+    --hero-sub:#e5d8c8;
+    --hero-blob:.48;
+    --hero-blob3:.28;
+    --nav-ink:#ffffff;
+    --nav-soft:rgba(255,255,255,.86);
+    --accent:#ebd19a;
+    --ghost-line:rgba(255,255,255,.28);
+    --thbtn-line:rgba(255,255,255,.22);
+    --logo-filter:invert(1) hue-rotate(180deg);
+    --logo-blend:screen;
+    --logo-bg:#000000;
+  }
+}
+:root[data-theme="dark"]{
+  --hero-bg:radial-gradient(ellipse at 50% 0%,#261b14 0%,#120d0a 70%);
+  --hero-vig:radial-gradient(circle at 50% 45%,transparent 35%,rgba(10,7,5,.58) 100%);
+  --hero-ink:#ffffff;
+  --hero-sub:#e5d8c8;
+  --hero-blob:.48;
+  --hero-blob3:.28;
+  --nav-ink:#ffffff;
+  --nav-soft:rgba(255,255,255,.86);
+  --accent:#ebd19a;
+  --ghost-line:rgba(255,255,255,.28);
+  --thbtn-line:rgba(255,255,255,.22);
+  --logo-filter:invert(1) hue-rotate(180deg);
+  --logo-blend:screen;
+  --logo-bg:#000000;
+}
+.hero{color:var(--hero-ink);background:var(--hero-bg);transition:background .3s,color .3s}
+.hero::after{background:var(--hero-vig)}
+.hero .blob{opacity:var(--hero-blob)}
+.hero .b3{opacity:var(--hero-blob3)}
+.hero .tag{color:var(--accent)}
+.hero p{color:var(--hero-sub)}
+/* o h1 agora guarda só a imagem da logo: sem o degradê de texto
+   e sem animação no pai, para a mistura (blend) da logo valer
+   contra o fundo da capa nos dois temas */
+.hero h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;opacity:1;animation:none}
+.hero-logo{
+  background:var(--logo-bg);
+  border:1px solid transparent;
+  box-shadow:none;
+  mix-blend-mode:var(--logo-blend);
+  filter:var(--logo-filter);
+  animation:up 1s .22s both;
+}
+.cta .btn.ghost{color:var(--hero-ink);border-color:var(--ghost-line)}
+.cta .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.logo{color:var(--nav-ink)}
+.logo small{color:var(--accent)}
+.hnav a{color:var(--nav-soft)}
+.hnav a:hover{color:var(--nav-ink)}
+.hb{color:var(--nav-ink)}
+.hb:hover{color:var(--accent)}
+.thbtn{border-color:var(--thbtn-line)}
+.thbtn:hover{border-color:var(--accent)}
